@@ -1,0 +1,31 @@
+{
+  "slug": "capstone",
+  "name": "Capstone",
+  "category": "python",
+  "version": "5.0.7",
+  "source": "https://github.com/capstone-engine/capstone",
+  "ref": "pypi-5.0.7",
+  "builtFromSource": false,
+  "builtAt": "2026-12-05T14:52:00Z",
+  "runtime": "python",
+  "entry": "scripts/entry.py",
+  "module": "capstone",
+  "entryCli": [
+    "scripts/entry.py"
+  ],
+  "capabilities": [
+    "disassemble",
+    "pe",
+    "elf",
+    "entrypoint",
+    "x86",
+    "x86-64",
+    "arm",
+    "arm64"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "PE hello.exe (win64, 61482 B) entry=0x14000105f -> 10 insns 'push rbp; mov rbp,rsp; sub rsp,0x30' written to disasm.txt + capstone.json, exit 0"
+  },
+  "notes": "Prebuilt cp312 wheel from Aliyun PyPI (capstone 5.0.7), no compilation -> builtFromSource=false. pefile 2024.8.26 and pyelftools provide PE/ELF entry mapping. Wrapper: engines/capstone/scripts/entry.py <input> [outdir] [--count N] [--arch ...] [--format ...]; writes disasm.txt and capstone.json."
+}

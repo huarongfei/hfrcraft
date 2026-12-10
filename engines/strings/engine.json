@@ -1,0 +1,28 @@
+{
+  "slug": "strings",
+  "name": "HFRCraft Strings",
+  "category": "native",
+  "version": "1.0.0",
+  "source": "local source engines/strings/src/strings.c (no upstream)",
+  "ref": "local-1.0.0",
+  "builtFromSource": true,
+  "builtAt": "2026-12-05T14:52:00Z",
+  "runtime": "exe",
+  "entry": "bin/strings.exe",
+  "module": "",
+  "entryCli": [
+    "bin/strings.exe"
+  ],
+  "capabilities": [
+    "strings",
+    "ascii",
+    "utf16le",
+    "offsets",
+    "min-length"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "hello.exe: 1223 ASCII strings (min 5) incl. HFRCRAFT_SMOKE_MARKER_9f3c2a; utf16.bin (min 6): UTF-16LE 0x0 'HFRCRAFT_UTF16_MARKER_4c1d', 0x39 'wide payload text', ASCII 0x5e 'ASCII_MARKER_77aa'"
+  },
+  "notes": "Tiny self-contained C99 extractor compiled with MinGW gcc 16.1.0 (no binutils, no libmagic, no Python): usage strings.exe [--min N] [--outdir DIR] [--out FILE] [--ascii-only|--utf16-only] [--json] <input> [outdir]. Writes <outdir>/strings.txt with tab-separated '0xOFFSET<TAB>ascii|utf16le<TAB>length<TAB>text' plus optional strings.json. Rebuild: make -C engines/strings (or gcc -O2 -std=c99 -o bin/strings.exe src/strings.c)."
+}

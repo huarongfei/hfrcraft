@@ -1,0 +1,27 @@
+{
+  "slug": "bytecode-viewer",
+  "name": "Bytecode Viewer",
+  "category": "java",
+  "version": "2.13.2",
+  "source": "https://github.com/Konloch/bytecode-viewer",
+  "ref": "e47b43e0db9b01e897208475ad11dac69c682488",
+  "builtFromSource": true,
+  "builtAt": "2026-12-06T00:23:00+08:00",
+  "runtime": "java",
+  "entry": "lib/bcv.jar",
+  "mainClass": "hfr.bcv.BcvCli",
+  "module": "",
+  "capabilities": [
+    "class",
+    "jar",
+    "decompile",
+    "cfr",
+    "fernflower"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "java -cp lib/bcv.jar hfr.bcv.BcvCli testdata/demo.jar out cfr -> 'wrote 1 .java files'; out/demo/Inventory.java starts with '/* Decompiled with CFR 0.152. */ package demo;' and contains public class Inventory; fernflower mode also wrote 1 .java (Vineflower)"
+  },
+  "license": "GPL-3.0",
+  "notes": "BCV 2.13.2 fat jar built from source with Maven 3.9.6 (Aliyun mirrors) and extended with our headless CLI hfr.bcv.BcvCli. BCV's own decompiler wrappers are hard-wired to the Swing app (CFRDecompiler.generateOptions dereferences BytecodeViewer.viewer, ProcyonDecompiler.handleException opens ExceptionUI), so the harness calls the identical backends that BCV bundles inside its own fat jar: CFR 0.152 (org.benf.cfr.reader.Main) and Vineflower/Fernflower (org.jetbrains.java.decompiler...ConsoleDecompiler). Commands: <input.jar> <outDir> [cfr|fernflower]; no upstream source modified."
+}

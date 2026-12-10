@@ -1,0 +1,23 @@
+{
+  "slug": "procyon",
+  "name": "Procyon",
+  "category": "java",
+  "version": "0.6.0",
+  "source": "https://github.com/mstrobel/procyon",
+  "ref": "fa38a90eb74deaa4906a707fc851609064ad510a",
+  "builtFromSource": true,
+  "builtAt": "2026-12-05T22:10:00+08:00",
+  "runtime": "java",
+  "entry": "lib/procyon-decompiler.jar",
+  "mainClass": "com.strobel.decompiler.DecompilerDriver",
+  "module": "",
+  "capabilities": [
+    "class",
+    "jar"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "decompiled testdata/java-smoke/classes/Hello.class -> pcout/Hello.java ('Decompiled by Procyon v0.6.0', public class Hello with greet(int))"
+  },
+  "notes": "Built with javac --release 8 from 699 sources across Procyon.Core/Reflection/Expressions/CompilerTools/Decompiler; jcommander 1.78 merged in (fat jar)."
+}

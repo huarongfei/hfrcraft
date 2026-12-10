@@ -1,0 +1,26 @@
+{
+  "slug": "rizin-rust",
+  "name": "rizin Rust",
+  "category": "native",
+  "version": "0.10.0",
+  "source": "https://github.com/rizinorg/rizin",
+  "ref": "v0.10.0",
+  "builtFromSource": false,
+  "builtAt": "2026-12-06T00:35:00+08:00",
+  "runtime": "python",
+  "entry": "rizin_rust_bridge.py",
+  "module": "rizin_rust_bridge",
+  "capabilities": [
+    "rust",
+    "rust-demangle",
+    "symbols",
+    "disassembly",
+    "pe",
+    "elf"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "sample.exe (PE32+ rustc 1.97.1, 1,181,573 B): `runtime/python/Scripts/python.exe engines/rizin-rust/rizin_rust_bridge.py testdata/rust/sample.exe -o testdata/rust/rizin_out --max-functions 15` exit 0 in 38.56 s -> 2542 symbols (2247 Rust-demangled, 318 v0 `_R...` left raw), rust_symbols.json 2,158,299 B, rust_symbols.txt 276,449 B, rust_disasm.txt 113,233 B (15 functions, rizin -A 36.09 s); `... -o testdata/rust/rizin_symbols --symbols-only` exit 0 in 1.23 s (symbol pass 0.95 s) with identical rust_symbols.json/.txt sizes"
+  },
+  "notes": "Pure-Python bridge over the from-source rizin 0.10.0 build in engines/rizin/bin (rizin.exe + rz-bin.exe, so builtFromSource=false for this wrapper). Symbol pass: `rz-bin -s -j` (rizin autodetects bin.lang=rust and demangles lazily) plus a per-symbol `rz-bin -D rust <name>` fallback bounded by --demangle-limit/--demangle-budget, which recovers legacy _ZN names that angr's lazy table misses; Rust v0 (_R...) names are left raw because rizin 0.10's rust demangler only handles legacy mangling. Disassembly pass: rizin -A -q with `afl` + `af @ addr`/`pdf @ addr` per selected symbol (UTF-8 box drawing disabled for clean logs). --symbols-only skips analysis and returns in <2 s. Outputs rust_symbols.json/.txt, rust_disasm.txt, rust_summary.json; exit 0 on success, 2 when rz-bin is missing, 3 when nothing was found."
+}

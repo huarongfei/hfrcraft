@@ -1,0 +1,34 @@
+{
+  "slug": "jadx-scripts",
+  "name": "jadx Scripts (Kotlin scripting plugin + examples)",
+  "category": "plugin",
+  "version": "1.1.2",
+  "runtime": "library",
+  "entry": "README.md",
+  "description": "Official jadx-decompiler/jadx-script-kotlin v1.1.2 source plus 16 runnable example scripts (hello, options, replace, deobf, GUI, staged passes). Adds Kotlin scripting to jadx 1.5.x for custom deobfuscation and code transformation passes.",
+  "targets": {
+    "tool": "jadx",
+    "version": "1.5.5"
+  },
+  "capabilities": [
+    "jadx-script",
+    "kotlin-scripting",
+    "deobfuscation",
+    "code-transformation",
+    "smali-ir",
+    "batch-decompile",
+    "gui-automation"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "Verified on disk: 16 example scripts under plugin/examples (20 .jadx.kts files in the repo incl. a template and 3 test fixtures), plugin Kotlin source under plugin/src/main/kotlin, build.gradle.kts pinning jadx 1.5.5, README and MIT license."
+  },
+  "sourceUrl": "https://github.com/jadx-decompiler/jadx-script-kotlin",
+  "sources": [
+    "https://github.com/jadx-decompiler/jadx-script-kotlin"
+  ],
+  "license": "MIT",
+  "builtFromSource": false,
+  "builtAt": "2026-12-05",
+  "notes": "Data/source-only pack. The upstream release zip (~71 MB) bundles a full jadx distribution and was deliberately not vendored; install the plugin through jadx itself (see README)."
+}

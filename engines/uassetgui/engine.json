@@ -1,0 +1,20 @@
+{
+  "slug": "uassetgui",
+  "name": "UAssetGUI",
+  "category": "unreal",
+  "version": "",
+  "source": "https://github.com/atenfyr/UAssetGUI",
+  "ref": "",
+  "builtFromSource": false,
+  "builtAt": "2026-12-05T15:40:00Z",
+  "runtime": "exe",
+  "entry": "bin/UAssetGUI.exe",
+  "capabilities": [
+    "gui-only"
+  ],
+  "smoke": {
+    "ok": false,
+    "detail": "removed: UAssetGUI is an editor GUI; its tojson opens a WinForms window"
+  },
+  "notes": "Built successfully but removed under the headless-only directive. Headless UAsset parsing is provided by engines/uassetapi (UAssetDump)."
+}

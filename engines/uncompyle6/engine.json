@@ -1,0 +1,27 @@
+{
+  "slug": "uncompyle6",
+  "name": "uncompyle6",
+  "category": "python",
+  "version": "3.9.3",
+  "source": "https://github.com/rocky/python-uncompyle6",
+  "ref": "pypi-3.9.3",
+  "builtFromSource": false,
+  "builtAt": "2026-12-05T14:25:00Z",
+  "runtime": "python",
+  "entry": "scripts/entry.py",
+  "module": "uncompyle6",
+  "entryCli": [
+    "scripts/entry.py"
+  ],
+  "capabilities": [
+    "pyc",
+    "python-bytecode",
+    "decompile",
+    "disassemble"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "import uncompyle6 3.9.3 OK; uncompyle6.exe --help -> 'Cross Python bytecode decompiler for Python bytecode up to Python 3.8.'; entry shim --help OK (exit 0)"
+  },
+  "notes": "uv pip install from Aliyun PyPI mirror (wheel; builtFromSource=false). LIMITATION: handles CPython bytecode only up to 3.8 (decompiling 3.12 .pyc is unsupported by upstream). `python -m uncompyle6` FAILS (no __main__) -> use entryCli scripts/entry.py or runtime/python/Scripts/uncompyle6.exe."
+}

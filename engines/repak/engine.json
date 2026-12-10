@@ -1,0 +1,22 @@
+{
+  "slug": "repak",
+  "name": "repak",
+  "category": "native",
+  "version": "0.2.3",
+  "source": "https://github.com/trumank/repak",
+  "ref": "",
+  "builtFromSource": true,
+  "builtAt": "2026-12-05T14:14:00Z",
+  "runtime": "exe",
+  "entry": "bin/repak.exe",
+  "capabilities": [
+    "pak",
+    "ue-pak",
+    "unreal"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "repak pack testdata/repak/input testdata/repak/game.pak (499B, Unreal V8B) -> repak list shows hello.txt+sub.txt -> repak info reports version V8B, encrypted index false, compression None -> repak unpack testdata/repak/game.pak testdata/repak/game wrote both files, contents verified ('hello pak'). repak --version prints 'repak_cli 0.2.3'"
+  },
+  "notes": "cargo 1.97.1 (stable-x86_64-pc-windows-gnu) built -p repak_cli --bin repak in 4m16s using rsproxy.cn sparse registry (crates-io replaced via .cargo/config.toml, CARGO_HOME=build/cargo-home). Binary 8.76 MB at engines/repak/bin/repak.exe."
+}

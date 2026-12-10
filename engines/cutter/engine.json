@@ -1,0 +1,27 @@
+{
+  "slug": "cutter",
+  "name": "Cutter",
+  "category": "native",
+  "version": "2.5.0",
+  "source": "https://github.com/rizinorg/cutter",
+  "ref": "v2.5.0 source snapshot (build/src/cutter-dev) + rz-ghidra v0.9.0 (rizinorg/rz-ghidra full src tarball) ported to the rizin 0.10.0 API",
+  "builtFromSource": true,
+  "builtAt": "2026-12-06T01:02:00+08:00",
+  "runtime": "exe",
+  "entry": "bin/cutter-decompile.cmd",
+  "capabilities": [
+    "decompile",
+    "c",
+    "pe",
+    "elf",
+    "x86",
+    "rizin",
+    "ghidra",
+    "gui"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "engines/cutter/bin/cutter-decompile.cmd D:/HFRCraft/testdata/native/hello.exe main -> exit 0; rizin 0.10.0 with the locally built rz-ghidra plugins prints decompiled C: undefined8 sym.main(undefined8 param_1, undefined8 param_2, int64_t param_3, int64_t param_4) { sym.__main(); sym.printf(\"hi %d\", 5, param_3, param_4); return 0; }"
+  },
+  "notes": "Cutter GUI v2.5.0 compiled here from source with MSVC 19.51 (VS18) + Qt 6.8.3 msvc2022_64 + CMake 4.3 + Ninja; patches: CMakeLists Qt components add SvgWidgets/OpenGLWidgets, drop QTextCodec use in CutterApplication.cpp, force CMAKE_RC_COMPILER to the WinSDK rc.exe (windres picked by default broke the version resource). The GUI itself has NO headless mode (src/Main.cpp only builds CutterApplication; -c means CPU, not command; -i only reads a script file for the GUI), so the engine entry is a headless harness over the existing unmodified rizin 0.10.0 install plus rz-ghidra v0.9.0 (built here from the full source tarball, 122/122 targets, installed to engines/cutter/lib/rizin/plugins with 18 MB of sleigh .sla specs). rz-ghidra required porting to rizin 0.10: /utf-8 + /D_WINDOWS MSVC flags, rz_cons_printf(g_cons,...) and rz_core_annotated_code_print*(..., g_cons) now take RzCons*, removed rz_cons_sleep_begin/end replaced with no-ops, esil->verbose moved to RzEsilConfig (diagnostics disabled), NAN replaced by numeric_limits quiet_NaN, and __declspec(dllexport) on rz_ghidra_lib_init/fini so asm_ghidra.dll can link against core_ghidra.dll. The harness loads core/asm/analysis plugins explicitly (rizin ignores RZ_EXTRA_PLUGINS on this host) and sets SLEIGHHOME=lib/rizin/plugins/rz_ghidra_sleigh. bin/cutter.exe (3.8 MB GUI) stays available but is not driven by the pipeline."
+}

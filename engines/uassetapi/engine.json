@@ -1,0 +1,26 @@
+{
+  "slug": "uassetapi",
+  "name": "UAssetAPI + UAssetDump",
+  "category": "dotnet",
+  "version": "2.0.0",
+  "source": "https://github.com/atenfyr/UAssetAPI",
+  "ref": "master (tarball, no .git)",
+  "builtFromSource": true,
+  "builtAt": "2026-12-05T14:57:21Z",
+  "runtime": "dotnet",
+  "entry": "bin/UAssetDump.dll",
+  "capabilities": [
+    "uasset",
+    "uexp",
+    "umap",
+    "unreal",
+    "json",
+    "usmap",
+    "modding"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "dotnet bin/UAssetDump.dll testdata/dotnet/TestActorBP.uasset (copied from upstream UAssetAPI.Tests/TestAssets/TestEditorAssets) -> 96349-byte JSON with NameMap 106/imports 18/exports 14, engine VER_UE4_27"
+  },
+  "notes": "Library UAssetAPI.csproj (net10.0) built from source; the CLI is our own UAssetDump console harness at build/src/uassetapi-harness (ProjectReference to UAssetAPI.csproj). Usage: `dotnet bin/UAssetDump.dll <in.uasset> [out.json] [engineVersion|VER_UE4_xx] [mappings.usmap]` — SerializeJson(true) dump. Requires dotnet 10 runtime. Upstream repo is ~300MB because of test assets."
+}

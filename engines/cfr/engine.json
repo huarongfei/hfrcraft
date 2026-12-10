@@ -1,0 +1,23 @@
+{
+  "slug": "cfr",
+  "name": "CFR",
+  "category": "java",
+  "version": "0.153-SNAPSHOT",
+  "source": "https://github.com/leibnitz27/cfr",
+  "ref": "c4145259dfcd8ad3e99004e4d9ecb0aed55dcc5a",
+  "builtFromSource": true,
+  "builtAt": "2026-12-05T22:10:00+08:00",
+  "runtime": "java",
+  "entry": "lib/cfr.jar",
+  "mainClass": "org.benf.cfr.reader.Main",
+  "module": "",
+  "capabilities": [
+    "class",
+    "jar"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "javac-compiled testdata/java-smoke/Hello.java then decompiled classes/Hello.class -> 20 lines of valid Java (public class Hello, greet(int) with StringBuilder loop)"
+  },
+  "notes": "Built with javac --release 8 from 752 sources (751 src + generated CfrVersionInfo). CFR 0.153-SNAPSHOT, no runtime deps."
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "enjarify",
+  "name": "enjarify",
+  "category": "python",
+  "version": "master (1.0.3-era)",
+  "source": "https://github.com/Storyyeller/enjarify",
+  "ref": "master",
+  "builtFromSource": true,
+  "builtAt": "2026-12-05T14:25:00Z",
+  "runtime": "python",
+  "entry": "enjarify/main.py",
+  "module": "enjarify.main",
+  "entryCli": [
+    "-m",
+    "enjarify.main"
+  ],
+  "capabilities": [
+    "dex",
+    "apk",
+    "jar",
+    "dalvik-to-java",
+    "translate"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "`python -m enjarify.main --help` from any cwd (via hfrcraft-engines.pth) -> 'Translates Dalvik bytecode (.dex or .apk) to Java bytecode (.jar)'; `import enjarify.main` OK"
+  },
+  "notes": "Upstream master tarball (ghfast.top mirror) extracted to engines/enjarify; pure-Python package with no setup.py, so it is not pip-installed: D:\\HFRCraft\\runtime\\python\\Lib\\site-packages\\hfrcraft-engines.pth adds engines/enjarify to sys.path, making module enjarify.main importable everywhere. CLI: python -m enjarify.main in.apk -o out.jar."
+}

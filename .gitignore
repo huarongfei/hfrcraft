@@ -1,0 +1,63 @@
+# ---- build / packaging artifacts ----
+release/
+build/
+*.spec
+
+# ---- legacy electron app (superseded by qtapp) ----
+src/
+node_modules/
+dist/
+index.html
+vite.config.ts
+tsconfig.json
+tsconfig.main.json
+
+# ---- heavy engine binaries: manifests are force-added ----
+engines/
+hfrcore/bin/
+hfrcore/build/
+
+# ---- runtimes and generated data ----
+runtime/
+output/
+testdata/
+*.log
+*.png
+
+# ---- python ----
+__pycache__/
+*.pyc
+.venv/
+
+# ---- misc ----
+.DS_Store
+Thumbs.db
+
+# build scratch (source drops, cargo/pip caches, toolchain installs)
+
+# build scripts kept in git
+!build/package_qt.py
+!build/pyi_entry.py
+!build/make_icon.py
+
+# app runtime state and legacy electron leftovers
+recent.json
+settings.json
+package-lock.json
+ui/
+
+# internal build notes and release tooling stay local
+hfrcore/BUILD_NOTES.md
+build/push_github.py
+build/verify_installer.py
+build/make_icon.py
+hfrcore/cert/
+package.json
+
+# internal docs stay local
+docs/VIDEO_SCRIPT.md
+docs/UI_LAYOUT.md
+docs/ui-wireframe.svg
+docs/ui-wireframe.png
+docs/wireframe.py
+docs/BILIBILI.md

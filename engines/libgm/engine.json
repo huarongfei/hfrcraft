@@ -1,0 +1,25 @@
+{
+  "slug": "libgm",
+  "name": "LibGM (GameMaker data.win)",
+  "category": "gamemaker",
+  "version": "0.8.2",
+  "source": "https://codeberg.org/BioTomateDE/LibGM",
+  "ref": "main",
+  "builtFromSource": true,
+  "builtAt": "2026-12-05T14:31:11Z",
+  "runtime": "exe",
+  "entry": "bin/libgm-cli.exe",
+  "capabilities": [
+    "game maker",
+    "data.win",
+    "info",
+    "disasm",
+    "gml",
+    "rebuild"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "Generated testdata/dotnet/libgm_sample.win via libgm example (GMS2 IdeVersion, make_code scr_hfrcraft_smoke). `libgm-cli --info` reports Display Name LibGM: The Game, WAD 17, 640x480, Room count 1; `--codes scr_hfrcraft_smoke` disassembles to `pushim 42 / ret`; `-o libgm_resaved.win` rebuilt a valid 1948-byte data.win. All exit 0."
+  },
+  "notes": "Built from source with cargo (Rust workspace, edition 2024) via rsproxy sparse registry; this engine is Rust, NOT .NET despite the .NET group brief. Requires nothing but the exe. Fixture was synthesised with the library's own writer (libgm::wad::save_file) because no real data.win was available; the same CLI reads real GameMaker 1/2 WADs."
+}

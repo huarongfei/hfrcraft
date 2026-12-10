@@ -1,0 +1,27 @@
+{
+  "slug": "assetexplorer",
+  "name": "AssetExplorer",
+  "category": "unity",
+  "version": "0.1.1",
+  "source": "https://github.com/kmanb44/assetexplorer",
+  "ref": "main",
+  "builtFromSource": true,
+  "builtAt": "2026-12-05T14:30:00Z",
+  "runtime": "exe",
+  "entry": "bin/assetexplorer.exe",
+  "capabilities": [
+    "unity-assetbundle",
+    "asset-extract",
+    "texture",
+    "sprite",
+    "audio",
+    "mesh",
+    "glb",
+    "scene-hierarchy"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "cargo build --release -p assetexplorer-cli (9m27s); engines/assetexplorer/bin/assetexplorer.exe --help lists inspect/export/scene, --version -> 'assetexplorer 0.1.1'"
+  },
+  "notes": "Rust workspace (crates/core, cli, gui, edition 2024) built from GitHub main tarball (ghfast.top) with cargo 1.97; only the CLI crate was built (GUI needs extra system deps). Standalone 6.9 MB exe, no runtime deps. CLI: assetexplorer inspect <build dir>; assetexplorer export --output <dir> <build dir>; assetexplorer scene <build dir>."
+}

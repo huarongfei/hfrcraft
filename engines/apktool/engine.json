@@ -1,0 +1,26 @@
+{
+  "slug": "apktool",
+  "name": "Apktool",
+  "category": "java",
+  "version": "3.1.0-dirty",
+  "source": "https://github.com/iBotPeaches/Apktool",
+  "ref": "111870fc920b8645e13dd63393ce8b40657afe94",
+  "builtFromSource": true,
+  "builtAt": "2026-12-05T22:51:00+08:00",
+  "runtime": "java",
+  "entry": "lib/apktool-cli.jar",
+  "mainClass": "brut.apktool.Main",
+  "module": "",
+  "capabilities": [
+    "apk",
+    "resources",
+    "smali",
+    "decode",
+    "build"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "java -jar lib/apktool-cli.jar --version -> 3.1.0-dirty; decoded the project's own test APK (brut.apktool/apktool-lib/src/test/resources/issue1234/issue1234.apk) with 'd -f -o out issue1234.apk' -> AndroidManifest.xml, apktool.yml, res/, smali/, original/ produced, exit 0, framework 1.apk auto-installed"
+  },
+  "notes": "Built with Gradle 9.8.2 (:brut.apktool:apktool-cli:shadowJar, BUILD SUCCESSFUL in 1m38s). Requires a Java 17 toolchain: pass -Dorg.gradle.java.installations.paths=F:/jdk17/jdk-17.0.20.1+1, otherwise Gradle tries to download Temurin 17 and fails. Gradle 8.11.1 cannot compile build.gradle.kts (TestListener.beforeSuite signature change)."
+}

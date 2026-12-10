@@ -1,0 +1,24 @@
+{
+  "slug": "dex2jar",
+  "name": "dex2jar",
+  "category": "java",
+  "version": "2.x",
+  "source": "https://github.com/pxb1988/dex2jar",
+  "ref": "b5bda4fb4935ae8b3869b422454ae3b3896c7bc1",
+  "builtFromSource": true,
+  "builtAt": "2026-12-05T22:10:00+08:00",
+  "runtime": "java",
+  "entry": "lib/dex2jar.jar",
+  "mainClass": "com.googlecode.dex2jar.tools.Dex2jarCmd",
+  "module": "",
+  "capabilities": [
+    "dex",
+    "jar",
+    "apk"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "converted upstream test fixture dex-translator/src/test/resources/dexes/dex038.dex -> sample-dex2jar.jar containing dex038.class"
+  },
+  "notes": "Built with javac --release 8 (208 sources: dex-reader-api/reader/ir/writer/translator, d2j-base-cmd, d2j-smali with ANTLR 4.9.3 generated parser, Dex2jarCmd). ASM 9.5 + antlr4-runtime merged in. Gradle build NOT used: project applies removed 'maven' plugin (needs Gradle <=6). Launcher: bin/d2j-dex2jar.bat"
+}

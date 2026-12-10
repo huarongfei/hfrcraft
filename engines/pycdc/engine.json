@@ -1,0 +1,22 @@
+{
+  "slug": "pycdc",
+  "name": "Decompyle++ (pycdc)",
+  "category": "native",
+  "version": "master",
+  "source": "https://github.com/zrax/pycdc",
+  "ref": "",
+  "builtFromSource": true,
+  "builtAt": "2026-12-05T14:08:42Z",
+  "runtime": "exe",
+  "entry": "bin/pycdc.exe",
+  "capabilities": [
+    "pyc",
+    "py",
+    "bytecode-disasm"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "compiled testdata/pycdc/hello.py with CPython 3.12.13 to hello.pyc (1385B); pycdc.exe decompiled it to 26 lines of valid Python (greet/Counter/__main__); pycdas.exe dumped bytecode (module code object, names, constants)"
+  },
+  "notes": "Built with MSVC 19.51 (VS 18) + CMake 4.3 + Ninja from master; both pycdc.exe and pycdas.exe installed to bin/. Supports Python 1.0-3.13 bytecode. Version string unavailable upstream (no version define)."
+}

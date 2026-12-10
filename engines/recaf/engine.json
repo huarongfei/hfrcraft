@@ -1,0 +1,32 @@
+{
+  "slug": "recaf",
+  "name": "Recaf",
+  "category": "java",
+  "version": "2.21.14",
+  "source": "https://github.com/Col-E/Recaf",
+  "sourceUrl": "https://github.com/Col-E/Recaf",
+  "ref": "2.21.14",
+  "builtFromSource": true,
+  "builtAt": "2026-12-05T23:21:00+08:00",
+  "runtime": "java",
+  "entry": "lib/recaf.jar",
+  "mainClass": "me.coley.recaf.Recaf",
+  "module": "",
+  "capabilities": [
+    "class",
+    "jar",
+    "decompile",
+    "disassemble",
+    "assemble",
+    "search",
+    "remap",
+    "export",
+    "headless"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "java -jar lib/recaf.jar --cli --input testdata/demo.jar --script smoke.txt (script line: 'decompile demo/Inventory') printed '// Decompiled with: CFR 0.152' and the full Inventory source (add/count/summary) then exited 0"
+  },
+  "license": "MIT",
+  "notes": "Headless CLI build of Recaf 2 (the 3.x line is GUI-only). Built from the upstream 2.21.14 source zip with Maven 3.9.6 (Aliyun mirrors); com.sun:tools:8.0 and com.sun:sa-jdi:8.0 are provided-scope jars fetched from Col-E/jdk-tools-mirror through ghfast.top and installed into build/tools/m2repo. Fat jar with dependencies (21 MB), Main-Class me.coley.recaf.Recaf. Headless usage: java -jar lib/recaf.jar --cli [--input <class|jar|workspace.json>] [--script <file>] ; console commands include decompile <class> [--decompiler CFR|Procyon|Fernflower], disassemble, search, assemble, remap, export, workspace info, help, quit. The JavaFX GUI path is present in the jar but never launched in headless mode (--cli or --script forces HeadlessController)."
+}

@@ -1,0 +1,32 @@
+{
+  "slug": "universal-modder",
+  "name": "Universal Modder",
+  "category": "generic",
+  "version": "0.2.0",
+  "source": "https://github.com/rehan-remade/universal-modder",
+  "ref": "main",
+  "builtFromSource": true,
+  "builtAt": "2026-12-05T14:30:00Z",
+  "runtime": "python",
+  "entry": "scripts/entry.py",
+  "module": "um",
+  "entryCli": [
+    "scripts/entry.py"
+  ],
+  "capabilities": [
+    "game-scan",
+    "engine-detect",
+    "sprite-pipeline",
+    "video",
+    "save-backup",
+    "kb",
+    "cod-fastfile",
+    "cod-iwi",
+    "windows-capture"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "uv pip install ./build/src/universal-modder-main (hatchling build) -> universal-modder 0.2.0; entry shim engines/universal-modder/scripts/entry.py --version -> 'universal-modder 0.2.0', --help -> 'usage: um [-h] [--version] <group> ...' listing groups scan/fal/comfy/sprixen/voidless/sprite/render3d/video/win/backup/publish/kb/fastfile/iwi/weapon"
+  },
+  "notes": "Python package `um` (hatchling, requires-python >=3.10) built from GitHub main tarball and installed into the shared venv (also pulled numpy 2.5.5). entryCli scripts/entry.py wraps um.cli:main; the console script runtime/python/Scripts/um.exe is equivalent. It is an agent toolset + knowledge base (game scanning, fal/ComfyUI asset generation, sprite pipelines, Windows capture, CoD fastfile/IWI), not a single-format unpacker."
+}

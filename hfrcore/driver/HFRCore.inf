@@ -1,0 +1,30 @@
+; HFRCore.inf - legacy (non-PnP) kernel service installation
+[Version]
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider=%ProviderName%
+DriverVer=12/10/2026,1.0.0.0
+
+[DestinationDirs]
+DefaultDestDir=12
+
+[DefaultInstall.NT]
+CopyFiles=HFRCore.Drivers
+
+[DefaultInstall.NT.Services]
+AddService=HFRCore,0x00000002,HFRCore.Service
+
+[HFRCore.Service]
+DisplayName=%ServiceName%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%12%\HFRCore.sys
+
+[HFRCore.Drivers]
+HFRCore.sys
+
+[Strings]
+ProviderName="HFRCraft"
+ServiceName="HFRCore dynamic analysis driver"

@@ -1,0 +1,24 @@
+{
+  "slug": "angr",
+  "name": "angr",
+  "category": "native",
+  "version": "10.0.8",
+  "source": "https://github.com/angr/angr",
+  "ref": "pypi:angr==10.0.8",
+  "builtFromSource": false,
+  "builtAt": "2026-12-05T22:41:00+08:00",
+  "runtime": "python",
+  "entry": "angr_bridge.py",
+  "module": "angr_bridge",
+  "capabilities": [
+    "pe",
+    "elf",
+    "cfg",
+    "symbolic"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "PE (gcc 62KB): 216 funcs incl main/add/compute, --address compute -> 3 steps, symbolic return; ELF i386 hello-clang4: 29 funcs, main -> concrete 0 in 5 steps; JSON+txt written"
+  },
+  "notes": "Installed as angr 10.0.8 wheel (+ cle/pyvex/archinfo 10.0.8, z3-solver 5.4.1.0) from Aliyun PyPI into the shared Python 3.12 venv via uv, so builtFromSource=false (nothing compiled here). angr_bridge.py builds CFGFast, lists functions, disassembles the target block/function and symbolically executes via a call_state to recover the return value; writes angr_summary.json + angr_functions.txt into --output. angr 10 vendors claripy as angr.claripy (no top-level claripy module) and the unicorn DLL is unavailable, so symbolic execution uses angr's VEX engine (verified working on PE x64 and ELF i386)."
+}

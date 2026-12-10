@@ -1,0 +1,30 @@
+{
+  "slug": "androguard",
+  "name": "Androguard",
+  "category": "python",
+  "version": "4.1.4",
+  "source": "https://github.com/androguard/androguard",
+  "ref": "pypi-4.1.4",
+  "builtFromSource": false,
+  "builtAt": "2026-12-05T14:25:00Z",
+  "runtime": "python",
+  "entry": "scripts/entry.py",
+  "module": "androguard",
+  "entryCli": [
+    "scripts/entry.py"
+  ],
+  "capabilities": [
+    "apk",
+    "dex",
+    "axml",
+    "android-manifest",
+    "disassemble",
+    "analyze",
+    "strings"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "import androguard 4.1.4 OK; runtime/python/Scripts/androguard.exe --help -> 'Androguard is a full Python tool to reverse Android Applications.'; engines/androguard/scripts/entry.py --help -> same usage, exit 0"
+  },
+  "notes": "uv pip install from Aliyun PyPI mirror (prebuilt wheel, no compilation -> builtFromSource=false). NOTE: `python -m androguard` FAILS ('No module named androguard.__main__'); use entryCli scripts/entry.py (wraps androguard.cli.cli:entry_point) or the console script runtime/python/Scripts/androguard.exe. Python API: from androguard.misc import AnalyzeAPK."
+}

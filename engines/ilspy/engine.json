@@ -1,0 +1,25 @@
+{
+  "slug": "ilspy",
+  "name": "ILSpy / ilspycmd",
+  "category": "dotnet",
+  "version": "9.1.0",
+  "source": "https://github.com/icsharpcode/ILSpy",
+  "ref": "v9.1",
+  "builtFromSource": true,
+  "builtAt": "2026-12-05T14:02:53Z",
+  "runtime": "dotnet",
+  "entry": "bin/ilspycmd.dll",
+  "capabilities": [
+    "dll",
+    "exe",
+    "net",
+    "decompile",
+    "il",
+    "pdb"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "dotnet ilspycmd.dll Hello.dll -t HFRCraftSmoke.Hello exited 0, produced 20 lines incl. 'private const string Greeting = \"Hello from HFRCraft\"'"
+  },
+  "notes": "Built from ILSpy v9.1 tarball with dotnet build -c Release (net8.0, 1m47s). Framework-dependent; requires dotnet 8+ runtime. bin/ contains ilspycmd.dll plus ICSharpCode.Decompiler.dll and deps."
+}

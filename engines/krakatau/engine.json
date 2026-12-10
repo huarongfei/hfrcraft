@@ -1,0 +1,26 @@
+{
+  "slug": "krakatau",
+  "name": "Krakatau (krak2, Rust rewrite)",
+  "category": "java",
+  "version": "0.1.0 (krakatau2)",
+  "source": "https://github.com/Storyyeller/Krakatau",
+  "ref": "b2362f6296e1fdf7d0e04ca957f5a26bc45490e2",
+  "builtFromSource": true,
+  "builtAt": "2026-12-05T22:27:00+08:00",
+  "runtime": "exe",
+  "entry": "bin/krak2.exe",
+  "mainClass": "",
+  "module": "",
+  "capabilities": [
+    "class",
+    "jar",
+    "disassembly",
+    "assembler",
+    "decompile"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "krak2.exe dis testdata/java-smoke/classes/Hello.class -o . -> Hello.j, exit 0; output shows .class public super Hello with .field name, .method <init> code, .linenumbertable"
+  },
+  "notes": "Rust rewrite from the v2 branch of Storyyeller/Krakatau; built with cargo release (5m10s) in D:/HFRCraft/build/src/krakatau2. The legacy master branch is Python-2-only and cannot run on Python 3.12 (SyntaxError at Krakatau/floatutil.py:16). Subcommands are abbreviated: 'krak2 dis <class> -o <dir>', 'asm', 'decompile'."
+}

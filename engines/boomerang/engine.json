@@ -1,0 +1,30 @@
+{
+  "slug": "boomerang",
+  "name": "Boomerang",
+  "category": "native",
+  "version": "9b205dc",
+  "source": "https://github.com/BoomerangDecompiler/boomerang",
+  "ref": "master snapshot 9b205dc (tar.gz via ghfast.top), locally patched for MSVC 14.51/Qt 5.15.2",
+  "builtFromSource": true,
+  "builtAt": "2026-12-05T16:18:00Z",
+  "runtime": "exe",
+  "entry": "bin/boomerang-cli.exe",
+  "capabilities": [
+    "decompile",
+    "c",
+    "pe",
+    "elf",
+    "macho",
+    "x86",
+    "ppc",
+    "sparc",
+    "st20",
+    "ssa",
+    "rtl"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "engines/boomerang/bin/boomerang-cli.exe -o <out> -S 3 testdata/native/hello.exe -> exit 0, log 'Decompilation finished.' + 'Output written to ...', wrote out/hello/hello.c (22 lines: _start/proc_0x0000108f with declarations and RTL-derived C body); --version prints 'boomerang-cli 9b205dc-dirty'"
+  },
+  "notes": "Built with MSVC 19.51 (VS18) + CMake 4.3 + Ninja against Qt 5.15.2 msvc2019_64 installed by aqtinstall into build/src/qt5, Capstone 4.0.2 built from source into build/capstone-install, and winflexbison 2.5.25 (win_flex/win_bison) for SSL2Parser/AnsiCParser. Source patches needed: src/boomerang/core/plugin/PluginHandle.cpp + Plugin.cpp '#include <stdexcept>'; cmake-scripts/boomerang-flags.cmake '/W4 /WX' -> '/W4', plus /FIstdexcept and /wd4996 to compile against Qt 5.15.2/MSVC 14.51. Post-build Qt deploy step (windeployqt) is NOTFOUND because only the qtbase archive was installed; link succeeded and the needed Qt5Core.dll plus out/{lib,share} were installed by hand, so bin/boomerang-cli.exe runs standalone from this directory. Plugin data (lib/boomerang/plugins, share/boomerang/ssl) stays in this tree; the CLI finds them relative to the executable. Limitation: the Win32 PE loader is 32-bit only; on the 64-bit testdata/rust/sample.exe it produced only a 22-line out/sample/sample.c (entry 0x14000105f decoded as 32-bit _start), so treat 64-bit PE support as absent."
+}
