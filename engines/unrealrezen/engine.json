@@ -1,0 +1,25 @@
+{
+  "slug": "unrealrezen",
+  "name": "UnrealReZen",
+  "category": "unreal",
+  "version": "1.0.0",
+  "source": "https://github.com/rm-NoobInCoding/UnrealReZen",
+  "ref": "master",
+  "builtFromSource": true,
+  "builtAt": "2026-12-05T14:30:00Z",
+  "runtime": "dotnet",
+  "entry": "bin/UnrealReZen.dll",
+  "capabilities": [
+    "utoc",
+    "ucas",
+    "zenloader",
+    "pak-patch",
+    "ue5",
+    "iostore"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "dotnet engines/unrealrezen/bin/UnrealReZen.dll --help -> 'UnrealReZen 1.0.0 ... USAGE: Making a patch for a ue5 game:' with -g/-c/-e/-o options"
+  },
+  "notes": "UPSTREAM IS C#/.NET (not a Python module). Built with dotnet 10.0.401 (net8.0 target) + the exact CUE4Parse submodule commit this repo pins (9539d4d86aef568f27957796249891d125d2c223); CUE4Parse master no longer compiles against it (3x CS1061 FFilePackageStoreEntry.ShaderMapHashes). NuGet sourced from https://mirrors.huaweicloud.com/repository/nuget/v3/index.json. CLI: UnrealReZen --content-path <dir> --compression-format Zlib --engine-version GAME_UE5_1 --game-dir <game> --mount-point ../../../ --output-path out.utoc."
+}

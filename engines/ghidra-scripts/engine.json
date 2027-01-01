@@ -1,0 +1,39 @@
+{
+  "slug": "ghidra-scripts",
+  "name": "Ghidra Script Collections (0xdea + 0x6d696368)",
+  "category": "plugin",
+  "version": "2026.11",
+  "runtime": "library",
+  "entry": "README.md",
+  "description": "Bundled Ghidra script collections: 0xdea's vulnerability-research scripts (Ghidra 12.0.2) for insecure-call scanning, bulk decompiler pseudocode export, Objective-C xref repair and MIPS syscall naming, plus 0x6d696368's classic Python utilities (stack strings, YARA search, RC4, language-ID dumps, call-graph coloring, pipe decoding).",
+  "targets": {
+    "tool": "Ghidra",
+    "version": "12.0.2",
+    "notes": "0xdea/ghidra-scripts is tested by upstream against Ghidra 12.0.2; 0x6d696368/ghidra_scripts dates from 2020 and targets the Ghidra 9.x Jython script API, so it may need small fixes on 12.x."
+  },
+  "capabilities": [
+    "ghidra-script",
+    "script-manager-pack",
+    "insecure-api-call-scan",
+    "pseudocode-export",
+    "stack-strings",
+    "yara-search",
+    "rc4-decryption",
+    "objc-xref-repair",
+    "mips-syscall-resolution",
+    "callgraph-coloring"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "Verified on disk: 4 Ghidra .java scripts (0xdea) + 9 Ghidra .py scripts (0x6d696368), with README and license texts present."
+  },
+  "sourceUrl": "https://github.com/0xdea/ghidra-scripts",
+  "sources": [
+    "https://github.com/0xdea/ghidra-scripts",
+    "https://github.com/0x6d696368/ghidra_scripts"
+  ],
+  "license": "MIT (0xdea/ghidra-scripts) + GPL-3.0 (0x6d696368/ghidra_scripts)",
+  "builtFromSource": false,
+  "builtAt": "2026-12-05",
+  "notes": "Data-only pack (library runtime): HFRCraft lists it as a bundled plugin pack and does not execute it. Copy the script folders into a Ghidra script directory to use them."
+}

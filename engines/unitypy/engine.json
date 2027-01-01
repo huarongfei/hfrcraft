@@ -1,0 +1,31 @@
+{
+  "slug": "unitypy",
+  "name": "UnityPy",
+  "category": "unity",
+  "version": "1.25.4",
+  "source": "https://github.com/K0lb3/UnityPy",
+  "ref": "pypi-1.25.4",
+  "builtFromSource": false,
+  "builtAt": "2026-12-05T14:25:00Z",
+  "runtime": "python",
+  "entry": "scripts/entry.py",
+  "module": "UnityPy",
+  "entryCli": [
+    "scripts/entry.py"
+  ],
+  "capabilities": [
+    "unity-assetbundle",
+    "unity-assets",
+    "texture2d",
+    "mesh",
+    "prefab",
+    "audioclip",
+    "typstree",
+    "asset-extract"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "import UnityPy 1.25.4 in D:\\HFRCraft\\runtime\\python; entry shim --help -> 'usage: UnityPy [-h] {update_tpk} ...' (UnityPy cli utility)"
+  },
+  "notes": "Installed with uv pip into the shared venv from the Aliyun PyPI mirror (prebuilt pure-Python wheel, hence builtFromSource=false; no compilation exists for this package). Library engine: bridge should `import UnityPy` (module field). `python engines/unitypy/scripts/entry.py` forwards to UnityPy.cli (only subcommand update_tpk)."
+}

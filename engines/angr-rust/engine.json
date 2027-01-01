@@ -1,0 +1,24 @@
+{
+  "slug": "angr-rust",
+  "name": "angr + Oxidizer",
+  "category": "native",
+  "version": "10.0.8",
+  "source": "https://github.com/angr/angr",
+  "ref": "pypi:angr==10.0.8",
+  "builtFromSource": false,
+  "builtAt": "2026-12-06T01:03:00+08:00",
+  "runtime": "python",
+  "entry": "angr_rust_bridge.py",
+  "module": "angr_rust_bridge",
+  "capabilities": [
+    "rust",
+    "rust-decompile",
+    "rust-pseudocode",
+    "cfg"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "testdata/rust/sample.exe (PE32+ rustc 1.97.1, 1,181,573 B): lead-verified `runtime/python/Scripts/python.exe engines/angr-rust/angr_rust_bridge.py testdata/rust/sample.exe -o build/tmp_angr_rust_out --max-functions 3 --function-timeout 120 --analysis-timeout 30` exit 0 in 114.6 s -> 3/3 functions flavor=rust, rust_decompiled.c 7,780 B + rust_functions.json/rust_types.json/rust_summary.json, CFG 78 s, RustcVersionIdentification timed out (abandoned), unicorn DLL unavailable (symbolic execution only); full 40-function pass `... testdata/rust/sample.exe -o testdata/rust/angr_out --max-functions 40 --analysis-timeout 60 --function-timeout 60 --json` exit 0 in 272.25 s -> 40/40 decompiled with flavor=rust, 0 fallbacks, rust_decompiled.c 195,209 B, rust_functions.json 18,041 B, rust_types.json 10,528 B, rust_summary.json 1,617 B (project 0.36 s, CFG 65.42 s, functions 141.85 s)."
+  },
+  "notes": "Python bridge over the shared venv's angr 10.0.8 with its in-tree Oxidizer (angr/rust/*, angr/analyses/decompiler/structured_codegen/rust.py, Flavors.RUST_FLAVOR='rust'); builtFromSource=false because nothing was compiled here. Pipeline: angr.Project(auto_load_libs=False) -> guarded CFGFast(normalize=True, data_references=True) -> RustcVersionIdentification + RustSymbolRecovery when they finish inside --analysis-timeout (on PE the ELF .comment/FLIRT path times out, so version_id=timeout, recovery=skipped and raw v0 names are used), then Decompiler(func, cfg=cfg, flavor='rust') per top-scored function with a daemon-thread per-function timeout. --max-functions default 40; scoring prefers the test crate's own symbols over std/alloc/memchr/rustc_demangle. Each function falls back to flavor='decompiler' when Oxidizer raises (seen: cleanup_code_remover.py 'NoneType' object cannot be interpreted as an integer on call.bits = None) or the rust flavor is unavailable; rust_summary.json records flavor{requested,effective,used,oxidizer_available,functions_fell_back}. Writes rust_decompiled.c, rust_functions.json, rust_types.json (kb.types struct-like SimTypes when present plus per-function signatures) and rust_summary.json. Exit 0 if any function decompiled, 1 project/CFG failure, 2 bad args, 3 nothing decompiled. Caveats: unicorn native lib absent so symbolic execution uses VEX only; angr 10 dropped kb.structs, so type collection walks kb.types/TypesStore; Oxidizer Rust output is recognizable Rust syntax but lossy (enum matches become table lookups)."
+}

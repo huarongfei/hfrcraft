@@ -1,0 +1,31 @@
+{
+  "slug": "yara-rules",
+  "name": "YARA Rules (Yara-Rules/rules)",
+  "category": "plugin",
+  "version": "2024.04",
+  "runtime": "library",
+  "entry": "README.md",
+  "description": "Community YARA signature set from Yara-Rules/rules: 566 rule files (523 .yar + 43 .yara) covering malware families, CVE exploitation, packers, maldocs, webshells, email-borne threats, crypto constants and anti-debug/anti-VM tricks, with the upstream index.yar aggregator.",
+  "capabilities": [
+    "yara",
+    "signature-rules",
+    "malware-detection",
+    "cve-rules",
+    "packer-detection",
+    "webshell-detection",
+    "maldoc-detection",
+    "threat-intel"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "Verified on disk: 566 rule files (523 .yar + 43 .yara) across 12 category folders plus 13 top-level index files and the GPL-2.0 license text."
+  },
+  "sourceUrl": "https://github.com/Yara-Rules/rules",
+  "sources": [
+    "https://github.com/Yara-Rules/rules"
+  ],
+  "license": "GPL-2.0",
+  "builtFromSource": false,
+  "builtAt": "2026-12-05",
+  "notes": "Data-only pack (library runtime). Snapshot of Yara-Rules/rules master (last upstream push 2024-04-17). Rule text remains GPL-2.0; review upstream attribution headers before redistribution."
+}

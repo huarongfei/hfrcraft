@@ -1,0 +1,34 @@
+{
+  "slug": "recaf-plugins",
+  "name": "Recaf Plugins (MCP server + WakaTime)",
+  "category": "plugin",
+  "version": "0.2.0+1.0.0",
+  "runtime": "library",
+  "entry": "README.md",
+  "description": "Two Recaf 4.x plugin jars: recaf-mcp-plugin 0.2.0 (local MCP server on localhost:8085/mcp with tool discovery and opt-in Groovy scripting for AI-driven Java reverse engineering) and recaf-wakatime 1.0.0 (WakaTime time tracking per workspace).",
+  "targets": {
+    "tool": "Recaf",
+    "version": "4.x (Java 22+)"
+  },
+  "capabilities": [
+    "recaf-plugin",
+    "mcp-server",
+    "ai-tooling",
+    "groovy-scripting",
+    "class-editing",
+    "time-tracking"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "Verified on disk: 2 plugin jars (recaf-mcp-plugin-0.2.0.jar 30,146,683 B; recaf-wakatime-1.0.0.jar 29,724 B), docs and both MIT license texts."
+  },
+  "sourceUrl": "https://github.com/tha23rd/recaf-mcp",
+  "sources": [
+    "https://github.com/tha23rd/recaf-mcp",
+    "https://github.com/wakatime/recaf-wakatime"
+  ],
+  "license": "MIT (both plugins)",
+  "builtFromSource": false,
+  "builtAt": "2026-12-05",
+  "notes": "Prebuilt release jars, dropped into Recaf's plugin directory. recaf-mcp needs a Recaf 4.x snapshot build and Java 22+."
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "unrpyc",
+  "name": "unrpyc",
+  "category": "renpy",
+  "version": "2.0.3",
+  "source": "https://github.com/CensoredUsername/unrpyc",
+  "ref": "master",
+  "builtFromSource": true,
+  "builtAt": "2026-12-05T14:00:00Z",
+  "runtime": "python",
+  "entry": "scripts/entry.py",
+  "module": "unrpyc",
+  "entryCli": [
+    "scripts/entry.py"
+  ],
+  "capabilities": [
+    "rpyc",
+    "rpymc",
+    "renpy-decompile"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "engines/unrpyc/scripts/entry.py --version -> 'Unrpyc v2.0.3'; entry.py -c testdata/unrpyc/script.rpyc -> 'Processed 1 file. > 1 file were successfully decompiled.' producing script.rpy 6281 B; also works after rpycdec is pre-imported."
+  },
+  "notes": "Pure-Python Ren'Py rpyc decompiler from upstream master tarball (ghfast.top) unpacked into engines/unrpyc (unrpyc.py + decompiler/), importable from any cwd via Lib/site-packages/hfrcraft-engines.pth. IMPORTANT: rpycdec installs a minimal 'renpy' stub whose renpy.ast lacks the RPY class, and unrpyc only synthesises its renpy compat layer when renpy is not yet imported; a bare 'import unrpyc' therefore fails in a process that already imported rpycdec/renpy. scripts/entry.py purges renpy modules and runs unrpyc.py as __main__, so it is the safe bridge entry; 'python -m unrpyc <file>' also works in a fresh interpreter."
+}

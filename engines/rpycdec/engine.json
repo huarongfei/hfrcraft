@@ -1,0 +1,31 @@
+{
+  "slug": "rpycdec",
+  "name": "rpycdec",
+  "category": "renpy",
+  "version": "0.2.0",
+  "source": "https://github.com/cnfatal/rpycdec",
+  "ref": "pypi-0.2.0",
+  "builtFromSource": false,
+  "builtAt": "2026-12-05T14:25:00Z",
+  "runtime": "python",
+  "entry": "scripts/entry.py",
+  "module": "rpycdec",
+  "entryCli": [
+    "-m",
+    "rpycdec"
+  ],
+  "capabilities": [
+    "renpy",
+    "rpyc",
+    "rpa",
+    "save",
+    "decompile",
+    "extract-game",
+    "extract-translate"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "decompiled D:\\HFRCraft\\testdata\\rpycdec\\script.rpyc (16474 B) -> script.rpy 5976 B via `rpycdec decompile`; also `python -m rpycdec --help` OK and entry shim --help OK"
+  },
+  "notes": "uv pip install from Aliyun PyPI mirror (wheel; builtFromSource=false). entryCli [\"-m\",\"rpycdec\"] works (has __main__). Subcommands: decompile, dump, unrpa, rpa, extract-game, extract-translate, save. Python API exports decompile/decompile_file/extract_rpa/create_rpa/extract_game helpers."
+}
