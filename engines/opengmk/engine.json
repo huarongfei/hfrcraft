@@ -1,0 +1,24 @@
+{
+  "slug": "opengmk",
+  "name": "OpenGMK GM8 Decompiler",
+  "category": "gamemaker",
+  "version": "2.2.0",
+  "source": "https://github.com/OpenGMK/OpenGMK",
+  "ref": "",
+  "builtFromSource": true,
+  "builtAt": "2026-12-05T14:27:46Z",
+  "runtime": "exe",
+  "entry": "bin/gm8decompiler.exe",
+  "capabilities": [
+    "gm8",
+    "gmk",
+    "gamemaker",
+    "gml",
+    "decompile"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "gm8decompiler.exe --help printed 'GM8Decompiler v2.2.0 for x86_64-pc-windows-gnu - built on 2026/12/5' with full option list (-d deobfuscate, -o output, --lazy, --preserve, --singlethread); feed of a non-GM8 file exits 1 with 'Input file ... does not exist.' error path"
+  },
+  "notes": "OpenGMK master is now a Rust workspace (gm8emulator, gm8decompiler, gml-parser, gm8exe); built only -p gm8decompiler with rust 1.97.1 stable-x86_64-pc-windows-gnu (workspace pins channel 1.77 via rust-toolchain.toml, RUSTUP_TOOLCHAIN=stable override; upstream README claims MSVC-only but the GNU build succeeded). Release profile lto=thin/codegen-units=1, build 10m14s, binary 1.03 MB. GM8/GMK (.exe) decompiler only; GMS2 support is a separate repo."
+}

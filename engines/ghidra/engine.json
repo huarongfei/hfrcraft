@@ -1,0 +1,28 @@
+{
+  "slug": "ghidra",
+  "name": "Ghidra",
+  "category": "native",
+  "version": "12.2",
+  "source": "https://github.com/NationalSecurityAgency/ghidra",
+  "ref": "Ghidra_12.2_build",
+  "builtFromSource": false,
+  "builtAt": "2026-12-05T23:12:00Z",
+  "runtime": "python",
+  "entry": "ghidra_bridge.py",
+  "module": "ghidra_bridge",
+  "capabilities": [
+    "pe",
+    "elf",
+    "macho",
+    "disassemble",
+    "functions",
+    "symbols",
+    "decompile",
+    "headless-analysis"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "python -m ghidra_bridge on a 61KB MinGW PE: exit 0 in 136.9s -> 100 functions / 1049 symbols / 2606 disassembly lines / 349 decompiled C lines; on a 142-byte ELF64: exit 0 in 52.8s -> 1 function with disassembly (analyzeHeadless.bat under JDK 25.0.2)."
+  },
+  "notes": "Runtime is the official Ghidra 12.2 PUBLIC distribution (ghidra_12.2_PUBLIC_20261016.zip, 569,712,708 bytes) extracted to engines/ghidra/ghidra_12.2_PUBLIC, so builtFromSource=false. Source build WAS attempted: Gitee mirror clone (https://gitee.com/mirrors/ghidra, tag Ghidra_12.2_build, 440MB) into build/src/ghidra-source with Gradle 9.1.0 (Tencent mirror dist) under JDK 25 + VS2026 vcvars64 and Aliyun Maven mirrors (build/tmp/gradle-init.gradle); it reached 155 gradle tasks (all Java compiled, javadocs/jsondocs built, sleigh compiler running on the processor modules) before the 35-minute time cap, so it was stopped, not failed. Resume with: build/tmp/build_ghidra.bat (runs gradle-9.1.0 -I build/tmp/gradle-init.gradle buildGhidra in build/src/ghidra-source). Repairs required to get that far (already applied in build/src/ghidra-source): created dependencies/flatRepo (empty-dir check in build.gradle:89) and copied java-sarif-2.1-modified.jar + AXMLPrinter2.jar from the release dist, copied dbgmodel.tlb into dependencies/Debugger-agent-dbgeng/, moved Ghidra/Extensions/SymbolicSummaryZ3 out to build/tmp/excluded (its com.microsoft.z3 jar only ships inside the z3 release zip), and patched gradle/hasPythonPackage.gradle findPyDep to fall back to dependencies/CommonPythonWheels (setuptools/wheel/packaging/typing_extensions wheels fetched from the Aliyun PyPI mirror). Ghidra 12.2 requires JDK 25+ (it rejects JDK 21), so ghidra_bridge.py auto-selects the newest installed JDK (here F:\\jdk-25.0.2.10-hotspot) and passes JAVA_HOME/MAXMEM=2G to support/analyzeHeadless.bat. Importable as `python -m ghidra_bridge` from any cwd via runtime/python/Lib/site-packages/hfrcraft-ghidra.pth pointing at engines/ghidra. CLI: `python -m ghidra_bridge <input> <outdir> [-t timeout] [--no-analysis]`; writes listing.txt, functions.txt, symbols.txt, disassembly.txt, decompiled.c, summary.json into outdir. scripts/ExportListing.java performs the export; the headless project dir is <outdir>/ghidra_project (Ghidra rejects project names starting with '.')."
+}

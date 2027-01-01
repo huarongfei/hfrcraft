@@ -1,0 +1,23 @@
+{
+  "slug": "jd-cli",
+  "name": "JD-CLI (JD-Core)",
+  "category": "java",
+  "version": "1.3.0-SNAPSHOT",
+  "source": "https://github.com/kwart/jd-cli",
+  "ref": "master",
+  "builtFromSource": true,
+  "builtAt": "2026-12-05T22:21:00+08:00",
+  "runtime": "java",
+  "entry": "lib/jd-cli.jar",
+  "mainClass": "com.github.kwart.jd.cli.Main",
+  "module": "",
+  "capabilities": [
+    "class",
+    "jar"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "java -jar jd-cli.jar testdata/java-smoke/classes/Hello.class printed decompiled source (public class Hello, greet(int) with StringBuilder loop)"
+  },
+  "notes": "Built with Maven 3.9.6 (jd-cli + jd-lib modules, shade fat jar) against Aliyun mirror. Decompiler core is the released org.jd:jd-core dependency (upstream java-decompiler/jd-core), pulled as a Maven artifact rather than rebuilt here."
+}

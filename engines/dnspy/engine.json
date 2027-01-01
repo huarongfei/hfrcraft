@@ -1,0 +1,32 @@
+{
+  "slug": "dnspy",
+  "name": "dnSpyEx (dnSpy.Console)",
+  "category": "dotnet",
+  "version": "6.6.0",
+  "source": "https://github.com/dnSpyEx/dnSpy",
+  "ref": "master@2adf2d3cf1b97e7a0b30497cd90ad41eab693ae8",
+  "builtFromSource": true,
+  "builtAt": "2026-12-05T16:06:00Z",
+  "runtime": "dotnet",
+  "entry": "bin/dnSpy.Console.dll",
+  "capabilities": [
+    "dll",
+    "exe",
+    "net",
+    "decompile",
+    "csharp",
+    "il",
+    "pdb",
+    "solution",
+    "sourcelink"
+  ],
+  "smoke": {
+    "ok": true,
+    "command": "dotnet engines/dnspy/bin/dnSpy.Console.dll -o build/logs/smoke_dnspy_out testdata/dotnet/bin/Release/net10.0/Hello.dll",
+    "exitCode": 0,
+    "filesProduced": 6,
+    "csFilesProduced": 3,
+    "detail": "dotnet build dnSpy/dnSpy.Console + Extensions/ILSpy.Decompiler/dnSpy.Decompiler.ILSpy.Core on .NET SDK 10.0.401 (net10.0-windows; upstream targets net11.0-windows which is not installed) with ILSpy(ilspyv2) + NRefactory submodules fetched separately; smoke on Hello.dll exit 0, wrote Hello.sln-level MSBuild project: Hello/Program.cs, Hello/Greeter.cs, Hello/Properties/AssemblyInfo.cs + Hello.csproj + app.manifest + solution.sln (6 files, 3 .cs), decompiled body verified (Console.WriteLine(new Greeter(\"HFRCraft\").Greet(3)))"
+  },
+  "notes": "Headless dnSpy decompiler CLI (dnSpy.Console, not the WPF app). Replaces the previous GUI-only placeholder. Build recipe: dotnet build dnSpy/dnSpy.Console/dnSpy.Console.csproj -c Release -p:TargetFrameworks=net10.0-windows -p:RuntimeIdentifiers= ; build Extensions/ILSpy.Decompiler/dnSpy.Decompiler.ILSpy.Core the same way, then copy both bin outputs plus ILSpy.Core's dlls into bin/ (no WPF GUI assemblies are copied; the WindowsDesktop framework reference only brings Microsoft.WindowsDesktop.App at runtime). Engines must run on Windows. Extra report: dnspy-decompile.ps1 wraps the CLI and writes <out>/dnspy-report.json with file counts and exit code."
+}

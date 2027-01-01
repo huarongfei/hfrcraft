@@ -1,0 +1,26 @@
+{
+  "slug": "uelib",
+  "name": "UELib (Eliot.UELib)",
+  "category": "unreal",
+  "version": "1.13 (master)",
+  "source": "https://github.com/EliotVU/Unreal-Library",
+  "ref": "master",
+  "builtFromSource": true,
+  "builtAt": "2026-12-05T14:35:00Z",
+  "runtime": "dotnet",
+  "entry": "bin/Eliot.UELib.CLI.dll",
+  "capabilities": [
+    "ue1-ue3-package",
+    "upk",
+    "u-package",
+    "unreal-script",
+    "decompile",
+    "object-list",
+    "t3d"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "dotnet engines/uelib/bin/Eliot.UELib.CLI.dll testdata/uelib/TestUC3.u \"obj list\" -> parsed header (Package Version 868/0, Names 127, Exports 143, Imports 36, GUID BCFA3FC7445846CE72235EA1E80765A3) and listed 192 object lines starting Package'Core'"
+  },
+  "notes": "UPSTREAM IS NOW C#/.NET ONLY: the old Python UELib no longer exists (PyPI 404 for uelib/unreal-library/uelib-py). Built from GitHub master (Eliot.UELib.CLI.csproj, TargetFramework net10.0) with dotnet 10.0.401, NuGet via https://mirrors.huaweicloud.com/repository/nuget/v3/index.json -> engines/uelib/bin. CLI usage: `dotnet bin/Eliot.UELib.CLI.dll <path-to-.u/.upk> \"obj list|<class>\"` or `\"obj get <object path>\"`; it has no --help and reads a command from stdin when the 2nd arg is omitted. Library assembly Eliot.UELib.dll sits next to the CLI for .NET consumers."
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "gdsdecomp",
+  "name": "GDRE Tools (Godot RE Tools)",
+  "category": "godot",
+  "version": "2.7.4",
+  "source": "https://github.com/GDRETools/gdsdecomp",
+  "ref": "v2.7.4 (e2780fcc73ab14083967d3945e513d1f6af1dbd0)",
+  "builtFromSource": false,
+  "builtAt": "2026-12-05T15:04:00Z",
+  "runtime": "exe",
+  "entry": "bin/gdre_tools.exe",
+  "module": "",
+  "entryCli": [
+    "scripts/gdre_cli.py"
+  ],
+  "capabilities": [
+    "pck",
+    "exe",
+    "apk",
+    "godot",
+    "recover",
+    "extract",
+    "list-files",
+    "decompile-gdscript",
+    "bytecode",
+    "mono"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "packed 3-file Godot project -> smoke.pck (548 B, PCK v2, engine 4.4.1); --list-files found 3 res:// paths; --extract wrote all 3 files byte-identical ('Extracted 3 files, no errors detected'); --recover also rebuilt the project (only extra gdre_export.log)"
+  },
+  "notes": "Built from source is not practical here: gdsdecomp is a Godot engine module (SCsub + patches/ + external/), so a real source build needs a full Godot source checkout (>1 GB) and an SCons build of the whole engine, which exceeds the time budget. Used the official v2.7.4 Windows release zip (gdre_tools.exe 91.5 MB, gdre_tools.pck 6.5 MB, GodotMonoDecompNativeAOT.dll 25.5 MB) fetched via ghfast.top; builtFromSource=false per contract. CLI (wrapped by scripts/gdre_cli.py): gdre_tools.exe --headless --extract=<pck|exe|apk> --output=<dir>, --recover=..., --list-files=..., --decompile=<gdc>, --key=<hex>. Wrapper defaults to extract, writes gdre.json/gdre.txt."
+}

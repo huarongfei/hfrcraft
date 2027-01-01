@@ -1,0 +1,29 @@
+{
+  "slug": "yara",
+  "name": "YARA",
+  "category": "python",
+  "version": "4.5.4",
+  "source": "https://github.com/VirusTotal/yara",
+  "ref": "pypi-yara-python-4.5.4",
+  "builtFromSource": false,
+  "builtAt": "2026-12-05T14:52:00Z",
+  "runtime": "python",
+  "entry": "scripts/entry.py",
+  "module": "yara",
+  "entryCli": [
+    "scripts/entry.py"
+  ],
+  "capabilities": [
+    "scan",
+    "rules",
+    "pattern-match",
+    "pe",
+    "elf",
+    "triage"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "hello.exe: default ruleset matched HFRCraft_PE_Executable + HFRCraft_MinGW_GCC; --rules smoke.yar additionally matched HFRCRAFT_SMOKE_MARKER_9f3c2a at offset 0x2e71, 3 matches exit 0"
+  },
+  "notes": "yara-python 4.5.4 prebuilt cp312 wheel from Aliyun PyPI -> builtFromSource=false. Ships engines/yara/rules/default.yar (PE/.NET/ELF/UPX/MinGW/ZIP/GZIP/PNG/PDF triage rules). Wrapper scans one file to yara.json/yara.txt; --rules may be repeated, --no-default and --timeout supported."
+}

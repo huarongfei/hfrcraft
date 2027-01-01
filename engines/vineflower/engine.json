@@ -1,0 +1,23 @@
+{
+  "slug": "vineflower",
+  "name": "Vineflower",
+  "category": "java",
+  "version": "1.12.0",
+  "source": "https://github.com/Vineflower/vineflower",
+  "ref": "b8273988af850e8cfb234ca08d129058502b032f",
+  "builtFromSource": true,
+  "builtAt": "2026-12-05T22:10:00+08:00",
+  "runtime": "java",
+  "entry": "lib/vineflower.jar",
+  "mainClass": "org.jetbrains.java.decompiler.main.decompiler.ConsoleDecompiler",
+  "module": "",
+  "capabilities": [
+    "class",
+    "jar"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "decompiled testdata/java-smoke/classes/Hello.class with -dgs=1 -> vfout/Hello.java (public class Hello, greet(int) loop preserved)"
+  },
+  "notes": "Built with javac --release 17 (276 sources, org.jetbrains:annotations 24.0.0 on compile classpath); single self-contained jar, no runtime deps."
+}

@@ -1,0 +1,36 @@
+{
+  "slug": "dnspy-plugins",
+  "name": "dnSpyEx Plugins (MCP server + HoLLy deobfuscator)",
+  "category": "plugin",
+  "version": "0.2.0+0.5.2",
+  "runtime": "library",
+  "entry": "README.md",
+  "description": "Two dnSpyEx extensions ready to drop into bin/Extensions: dnSpy.Extension.MCP 0.2.0 (32 MCP tools for decompiling, searching, IL-patching, renaming and BepInEx/Harmony codegen over a local HTTP server) and dnSpy.Extension.HoLLy 0.5.2 (deobfuscation aid with XML symbol maps, managed DLL injection and control-flow graphs).",
+  "targets": {
+    "tool": "dnSpyEx",
+    "version": "net48 / net10.0-windows (MCP), net48 / net6.0-windows (HoLLy)"
+  },
+  "capabilities": [
+    "dnspy-extension",
+    "mcp-server",
+    "decompilation",
+    "il-patching",
+    "symbol-renaming",
+    "deobfuscation",
+    "control-flow-graph",
+    "bepinex-harmony-codegen"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "Verified on disk: 2 renamed dnSpy.Extension.MCP.x.dll builds (net48 + net10.0-windows), 9 HoLLy net48 DLLs and 8 HoLLy net6.0-windows DLLs, plus docs and GPL-3.0 texts."
+  },
+  "sourceUrl": "https://github.com/KernelErr/dnSpy.Extension.MCP",
+  "sources": [
+    "https://github.com/KernelErr/dnSpy.Extension.MCP",
+    "https://github.com/holly-hacker/dnSpy.Extension.HoLLy"
+  ],
+  "license": "GPL-3.0 (both plugins)",
+  "builtFromSource": false,
+  "builtAt": "2026-12-05",
+  "notes": "Prebuilt release DLLs only; nothing was compiled against the dnSpy solution. HoLLy v0.5.2 is the last upstream release (Jan 2023) and is version-sensitive to the dnSpyEx build."
+}

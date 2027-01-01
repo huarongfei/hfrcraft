@@ -1,0 +1,31 @@
+{
+  "slug": "binwalk",
+  "name": "Binwalk",
+  "category": "python",
+  "version": "3.2.0",
+  "source": "https://github.com/ReFirmLabs/binwalk",
+  "ref": "pypi-binwalk3-3.2.0",
+  "builtFromSource": false,
+  "builtAt": "2026-12-05T14:52:00Z",
+  "runtime": "python",
+  "entry": "scripts/entry.py",
+  "module": "binwalk",
+  "entryCli": [
+    "scripts/entry.py"
+  ],
+  "capabilities": [
+    "signature-scan",
+    "carve",
+    "extract",
+    "firmware",
+    "gzip",
+    "zip",
+    "png",
+    "entropy"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "synthetic firmware.bin (414 B): 3 signatures gzip@0x0, ZIP@0x35, PNG@0x13e; --extract carved firmware.bin.extracted/0/decompressed.bin (240 B) and 13E/image.png (96 B)"
+  },
+  "notes": "Python module comes from the PyPI 'binwalk3' 3.2.0 wheel (binwalk v3 API compatible with v2 scan()); it bundles a prebuilt binwalk_windows_x64.exe backend, so builtFromSource=false. The legacy PyPI 'binwalk' 2.1.0 stub is broken (ModuleNotFoundError binwalk.core) and was uninstalled. binwalk v3 does not carve ordinary ZIP members (only certain embedded filesystems/streams); ZIP is still signature-detected. Wrapper: scripts/entry.py <input> [outdir] [--extract] [--entropy] [--matryoshka] [--search-all]."
+}
