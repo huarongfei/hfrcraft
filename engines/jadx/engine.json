@@ -1,0 +1,27 @@
+{
+  "slug": "jadx",
+  "name": "JADX",
+  "category": "java",
+  "version": "dev (master 2.x, installDist)",
+  "source": "https://github.com/skylot/jadx",
+  "ref": "32290b9209520a2fe20e1810b401a5bb95d8e51c",
+  "builtFromSource": true,
+  "builtAt": "2026-12-05T22:36:00+08:00",
+  "runtime": "java",
+  "entry": "jadx-launcher.jar",
+  "mainClass": "jadx.cli.JadxCLI",
+  "module": "",
+  "capabilities": [
+    "apk",
+    "dex",
+    "jar",
+    "class",
+    "aab",
+    "resources"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "java -cp jadx-launcher.jar jadx.cli.JadxCLI --version -> 'dev'; jadx -d out hello.jar (jar built from testdata/java-smoke/classes/Hello.class) produced out/sources/defpackage/Hello.java with correct Java source (greet(int) StringBuilder loop), exit 0"
+  },
+  "notes": "Built with Gradle 9.8.2 (:jadx-cli:installDist, 14m49s) from D:/HFRCraft/build/src/jadx; Gradle 8.11.1 fails with NoSuchMethodError on AdhocComponentWithVariants.addVariantsFromConfiguration. Installed install/jadx/lib (58 jars) plus bin/jadx.bat. jadx-launcher.jar carries a folded (72-byte wrapped) Class-Path manifest pointing at lib/*.jar because the workbench launches 'java -cp <entry> <mainClass>'."
+}

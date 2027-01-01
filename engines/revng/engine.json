@@ -1,0 +1,22 @@
+{
+  "slug": "revng",
+  "name": "rev.ng",
+  "category": "native",
+  "version": "",
+  "source": "https://github.com/revng/revng",
+  "ref": "develop @ 2026-12-05 (tarball 2021e?a cached in build/src/revng-develop.tar.gz)",
+  "builtFromSource": false,
+  "builtAt": "2026-12-06T00:52:00+08:00",
+  "runtime": "exe",
+  "entry": "bin/revng.cmd",
+  "capabilities": [
+    "lift",
+    "decompile",
+    "not-built"
+  ],
+  "smoke": {
+    "ok": false,
+    "detail": "NOT BUILT: `cmake -G Ninja -S revng-develop -B revng-build -DCMAKE_BUILD_TYPE=Release` failed at CMakeLists.txt:101 find_package(LLVM REQUIRED CONFIG) -> 'Could not find a package configuration file provided by \"LLVM\"'; no LLVM/MLIR >= 19.1 SDK exists on Windows and upstream manual states rev.ng runs only on Linux x86-64. Prebuilt distro via WSL stalled at ~160 KB and was cancelled; no smoke test was possible."
+  },
+  "notes": "Source tarball and failed CMake configure tree are kept in D:/HFRCraft/build/src (revng-develop.tar.gz, revng-develop/, revng-build/). Full attempt record in engines/revng/BUILD_NOTES.md. bin/revng.cmd is a stub that fails with the exact blocker so the pipeline never mistakes a missing binary for a working engine."
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "cc-reverse",
+  "name": "cc-reverse",
+  "category": "cocos",
+  "version": "2.1.1",
+  "source": "https://github.com/ixuesen/cc-reverse",
+  "ref": "main",
+  "builtFromSource": true,
+  "builtAt": "2026-12-05T14:35:00Z",
+  "runtime": "node",
+  "entry": "bin/cc-reverse.js",
+  "capabilities": [
+    "cocos-creator",
+    "cocos2d",
+    "jsc-decrypt",
+    "xxtea",
+    "asset-extract",
+    "script-restore",
+    "spine",
+    "dragonbones",
+    "ccon"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "node engines/cc-reverse/bin/cc-reverse.js --help -> 'Usage: cc-reverse [options]' with -p/--path, -o/--output, -k/--key, --version-hint (v2.1.1); npm install --omit=dev from registry.npmmirror.com added 32 packages"
+  },
+  "notes": "Node CLI (Cocos Creator 2.3.x/2.4.x/3.x reverse toolkit: script split, resource restore, JSC XXTEA decrypt, CCON decode). Source from GitHub main tarball via ghfast.top, dependencies installed INSIDE engines/cc-reverse only (npm --omit=dev, npmmirror; the app's package.json/node_modules were untouched). Run: node engines/cc-reverse/bin/cc-reverse.js -p <build dir> -o <out dir>. Not a browser-only tool: the CLI is headless."
+}

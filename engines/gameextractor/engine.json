@@ -1,0 +1,23 @@
+{
+  "slug": "gameextractor",
+  "name": "Game Extractor",
+  "category": "java",
+  "version": "3.0-basic",
+  "source": "https://github.com/wattostudios/GameExtractor",
+  "ref": "1d3201e2fff3ba3a7fd0f72b12cb9d0738a89e6a",
+  "builtFromSource": true,
+  "builtAt": "2026-12-06T00:18:00+08:00",
+  "runtime": "java",
+  "entry": "lib/ge.jar",
+  "mainClass": "org.watto.ge.headless.GeHeadless",
+  "module": "",
+  "capabilities": [
+    "archive",
+    "zip"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "java -jar lib/ge.jar list testdata/demo.jar -> plugin: ZIP_PK (ZIP Archive) rating=50, entries: 2 (META-INF/MANIFEST.MF 59/58, demo/Inventory.class 777/1300); extract wrote demo/Inventory.class 1300 bytes"
+  },
+  "notes": "Headless CLI (org.watto.ge.headless.GeHeadless, our harness) over the full upstream Game Extractor archive-plugin set: 1957 handlers, ranked by getMatchRating and first successful read() wins. Built with javac -source/-target 8 from 3880 of 3887 sources; patched FileListPanel.java (missing FullVersionVerifier import), UneditableTableModel.java (generics), FileTreeNode.java (TreeNode.children signature), Viewer_JPEG_JFIF.java (com.sun.image.codec.jpeg -> ImageIO); excluded the 7 javax.media/JMF preview/viewer sources. Fat jar bundles upstream lib/*.jar (commons-compress, jna, jiu, jlayer, lzo, jimi, zip4j). No sun.awt.shell patch was needed: the JDK 21 compile resolved those GUI drive-list imports from the bundled lib classes and they are GUI-only. Commands: list <archive> | extract <archive> <outDir>."
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "rizin",
+  "name": "Rizin",
+  "category": "native",
+  "version": "0.10.0",
+  "source": "https://github.com/rizinorg/rizin",
+  "ref": "v0.10.0",
+  "builtFromSource": true,
+  "builtAt": "2026-12-05T15:22:30Z",
+  "runtime": "exe",
+  "entry": "bin/rizin.exe",
+  "capabilities": [
+    "pe",
+    "elf",
+    "mach-o",
+    "disassembly",
+    "analysis",
+    "symbols",
+    "assembler",
+    "forensics"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "rizin 0.10.0: `rizin -A -q -c \"pdf @ entry0\" bin/rz-bin.exe` printed entry0() at 0x1400012d0 (sub rsp,0x28; call fcn.140001560; add rsp,0x28; jmp 0x140001150); `rz-bin -I` reports PE32+ x86/64 baddr 0x140000000; `rz-asm -a x86 -b 64 -d 554889e5...` decoded push rbp/mov rbp,rsp/sub rsp,0x10"
+  },
+  "notes": "Built from rizin 0.10.0 source (no .git, tarball) with meson+ninja on MSVC18 x64; all vendored subprojects (capstone, zlib, zstd, libzip, tree-sitter, softfloat, ...) compiled in-tree. Bundled CLI: rizin.exe, rz-bin.exe, rz-asm.exe, rz-ax, rz-diff, rz-find, rz-gg, rz-hash, rz-run, rz-sign, rz-test; rz_*.dll sit in bin/ so the tools are self-contained. rizin covers headless binary parsing/analysis (the requested `cutter -A -q -c \"pdf @ entry0\"` workflow) via `rizin -A -q -c ... <file>`."
+}

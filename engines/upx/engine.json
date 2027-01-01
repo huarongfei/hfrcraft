@@ -1,0 +1,28 @@
+{
+  "slug": "upx",
+  "name": "UPX",
+  "category": "native",
+  "version": "4.2.4",
+  "source": "https://github.com/upx/upx",
+  "ref": "v4.2.4",
+  "builtFromSource": true,
+  "builtAt": "2026-12-05T14:52:00Z",
+  "runtime": "exe",
+  "entry": "bin/upx.exe",
+  "module": "",
+  "entryCli": [
+    "scripts/upx_cli.py"
+  ],
+  "capabilities": [
+    "pack",
+    "unpack",
+    "packer-detect",
+    "pe",
+    "elf"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "cmake+MinGW build of v4.2.4; packed hello.exe 61482->44586 B (72.52%, win64/pe), wrapper reported packed=True with UPX0/UPX1 sections and UPX! @0x205, --decompress restored 61482 B binary that runs and prints HFRCRAFT_SMOKE_MARKER_9f3c2a"
+  },
+  "notes": "Compiled from source in this workspace (CMake + Makefiles generator, MinGW gcc/g++ 16.1.0, static libgcc/libstdc++): upstream tag v4.2.4 archive via ghfast.top, vendor submodules ucl/zlib/doctest/lzma-sdk fetched from upx-vendor-* repos because GitHub tag tarballs omit submodules. Wrapper engines/upx/scripts/upx_cli.py <file> [outdir] [--decompress] reports pack status (UPX! magic offsets, section names, upx -t) and unpacks a copy to <outdir>/<name>.unpacked.exe, writing upx.json/upx.txt. Raw packer binary remains launchable directly per contract."
+}

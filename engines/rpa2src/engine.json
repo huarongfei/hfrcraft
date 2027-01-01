@@ -1,0 +1,29 @@
+{
+  "slug": "rpa2src",
+  "name": "rpa2src",
+  "category": "renpy",
+  "version": "1.0.0rc1",
+  "source": "https://github.com/osp54/rpa2src",
+  "ref": "pypi-1.0.0rc1",
+  "builtFromSource": false,
+  "builtAt": "2026-12-05T14:25:00Z",
+  "runtime": "python",
+  "entry": "scripts/entry.py",
+  "module": "rpa2src",
+  "entryCli": [
+    "-m",
+    "rpa2src"
+  ],
+  "capabilities": [
+    "renpy",
+    "rpa",
+    "extract",
+    "project-restore",
+    "deobfuscate"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "import rpa2src 1.0.0rc1 OK; rpa2src.exe --help and `python -m rpa2src --help` -> 'Turn a shipped Ren'Py game into a developer project.'; entry shim --help OK (exit 0)"
+  },
+  "notes": "uv pip install from Aliyun PyPI mirror (wheel; builtFromSource=false). entryCli [\"-m\",\"rpa2src\"] works. Restores a shipped Ren'Py game (RPA archives + rpyc) into a developer project layout."
+}

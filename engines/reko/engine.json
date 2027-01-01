@@ -1,0 +1,27 @@
+{
+  "slug": "reko",
+  "name": "Reko decompiler",
+  "category": "dotnet",
+  "version": "0.12.6",
+  "source": "https://github.com/uxmal/reko",
+  "ref": "master (tarball, no .git)",
+  "builtFromSource": true,
+  "builtAt": "2026-12-05T14:53:49Z",
+  "runtime": "dotnet",
+  "entry": "bin/reko.dll",
+  "capabilities": [
+    "decompile",
+    "disassemble",
+    "assemble",
+    "pe",
+    "elf",
+    "macho",
+    "native",
+    "c"
+  ],
+  "smoke": {
+    "ok": true,
+    "detail": "dotnet bin/reko.dll decompile testdata/dotnet/pe_smoke.exe (MinGW gcc PE, add()+loop) produced pe_smoke.reko/pe_smoke_text.c with `word32 add(word32 ecx, ui32 edx) { return edx + ecx; }` and `for (dwLoc10_77 = 0; dwLoc10_77 <= 4; ++dwLoc10_77) dwLoc0C_76 = add(dwLoc0C_76, dwLoc10_77 * 0x03);`"
+  },
+  "notes": "Built with `dotnet build src/Drivers/CmdLine/CmdLine.csproj -c Release -p:SolutionDir=D:\\HFRCraft\\build\\src\\reko-master\\src\\` (SolutionDir is required: src/Drivers/Common.items resolves all Arch/ImageLoaders/Environments project references via $(SolutionDir)). The build still exits 1 with 14 MSB3073/MSB8066 errors from src/BuildTargets (cmake-driven gen_c2xml_* C-header metadata targets); these are only metadata generators, and the CLI was packaged manually: CmdLine output + every src/{Arch,ImageLoaders,Environments}/*/bin/Release/net8.0/*.dll + src/Drivers/reko.config + src/Decompiler/Loading/Signatures/*.xml + generated Environments/*/*.xml. Two source-level repairs were needed: hand-written src/Core/obj/AssemblyData.Extra.cs ([assembly: AssemblyMetadata(\"GitHash\",\"unknown\")]) because the tarball has no .git for the UpdateGitHash task, and building src/tools/c2xml first so the cmake metadata step could run. Requires dotnet 8 runtime; no GUI."
+}
